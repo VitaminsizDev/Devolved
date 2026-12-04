@@ -65,6 +65,8 @@ public class Evrim : MonoBehaviour
     //Start
     private void Start()
     {
+        guide = gameObject.AddComponent<GlideGuide>();
+        guide.Begin(this);
         toplamyemek = 0;
         bStats.UpgradedHareketHizi = 0f;
         bStats.UpgradedZiplamaLimiti = 0f;
@@ -78,6 +80,9 @@ public class Evrim : MonoBehaviour
     //Evrim Gecir
     public void EvrimGecir()
     {
+        if (guide) guide.Generation(toplamyemek - foodAtLastGeneration, totalToplananDnaSayisi,
+            3 - buElToplananDnaSayisi, birikenpuanHareketArtisMiktari, birikenpuanYukariHiziArtisMiktari);
+        foodAtLastGeneration = toplamyemek;
         evrim secilenevrim = new evrim();
         if (!acildurum)
         {
@@ -113,7 +118,7 @@ public class Evrim : MonoBehaviour
             if (!evrim2)
             {
                 textMesh.gameObject.SetActive(true);
-                textMesh.text = "Ziplama Acild� Space Tusu";
+                textMesh.text = "Ziplama Acildı Space Tusu";
                 evrim2 = true;
             }
             else
@@ -141,7 +146,7 @@ public class Evrim : MonoBehaviour
             if (!evrim3)
             {
                 textMesh.gameObject.SetActive(true);
-                textMesh.text = "Duvara Tutunma Acildi";
+                textMesh.text = GlideGuide.T("Wall grip unlocked", "Duvara tutunma açıldı");
                 evrim3 = true;
             }
             else
@@ -217,6 +222,7 @@ public class Evrim : MonoBehaviour
     bool acildurum = false;
     public void CollectDna()
     {
+        totalToplananDnaSayisi++;
         buElToplananDnaSayisi++;
         if (buElToplananDnaSayisi >= 3)
         {
@@ -243,6 +249,8 @@ public class Evrim : MonoBehaviour
         UIController.instance.UpdateEvrimIcinGerekenDnaText(3 - buElToplananDnaSayisi);
     }
     public int olumsayisi = 1;
+    int foodAtLastGeneration;
+    GlideGuide guide;
     public void oldun()
     {
         olumsayisi++;

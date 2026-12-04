@@ -81,7 +81,7 @@ public class UIController : MonoBehaviour
         evrimIcinGerekenDnaText.transform.DOPunchScale(new Vector3(0.2f, 0.2f, 0.2f), 0.5f);
         evrimIcinGerekenDnaText.color = new Color32(23, 190, 187, 255);
         evrimIcinGerekenDnaText.colorGradientPreset = null;
-        evrimIcinGerekenDnaText.text = "Evrime " + dna.ToString() + " DNA Daha";
+        evrimIcinGerekenDnaText.text = GlideGuide.T("Next evolution: " + dna + " DNA", "Evrime " + dna + " DNA daha");
         if (dna <= 0)
         {
             //If evrimHazirSallaDnaTween is not playing, play it
@@ -94,7 +94,7 @@ public class UIController : MonoBehaviour
             //Toggle color gradient on evrimIcinGerekenDnaText
             evrimIcinGerekenDnaText.colorGradientPreset = evrimIcinGerekenDnaColor;
             evrimIcinGerekenDnaText.color = Color.white;
-            evrimIcinGerekenDnaText.text = "Evrim Hazır!";
+            evrimIcinGerekenDnaText.text = GlideGuide.T("Evolution ready!", "Evrim hazır!");
         }
     }
     public void UpdateJenarasyon(int dna)
@@ -110,7 +110,7 @@ public class UIController : MonoBehaviour
         Jenerasyon.transform.DOPunchScale(new Vector3(0.2f, 0.2f, 0.2f), 0.5f);
         Jenerasyon.color = new Color32(23, 190, 187, 255);
         Jenerasyon.colorGradientPreset = null;
-        Jenerasyon.text = "Jenerasyon : " + dna.ToString();
+        Jenerasyon.text = GlideGuide.T("Generation ", "Nesil ") + dna;
 
     }
 
@@ -122,7 +122,7 @@ public class UIController : MonoBehaviour
         Tween panelScale = evrimSecmeEkrani.transform.DOScale(new Vector3(1.02f, 1.02f, 1.02f), 1.5f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.Linear);
         panelRotate.Restart();
         panelScale.Restart();
-        evrimIcinGerekenDnaText.text = "Evrim Zamanı!!";
+        evrimIcinGerekenDnaText.text = GlideGuide.T("Time to evolve!", "Evrim zamanı!");
         evrimSecmeEkrani.SetActive(true);
 
         Transform secmePanel = evrimSecmeEkrani.transform.GetChild(0).Find("SecmePanel");
@@ -157,7 +157,7 @@ public class UIController : MonoBehaviour
 
     public void KucukEvrimGecir()
     {
-        evrimIcinGerekenDnaText.text = "Evrim Zamanı!!";
+        evrimIcinGerekenDnaText.text = GlideGuide.T("Time to evolve!", "Evrim zamanı!");
         kucukEvrim.SetActive(true);
 
 
@@ -222,7 +222,7 @@ public class UIController : MonoBehaviour
         Tween panelScale = evrimSecmeEkrani.transform.DOScale(new Vector3(1.03f, 1.03f, 1.03f), 1f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.Linear);
         panelRotate.Restart();
         panelScale.Restart();
-        evrimIcinGerekenDnaText.text = "Evrim Zamanı!!";
+        evrimIcinGerekenDnaText.text = GlideGuide.T("Time to evolve!", "Evrim zamanı!");
         evrimSecmeEkrani.SetActive(true);
         
         Transform pokemonAnimPanel = evrimSecmeEkrani.transform.GetChild(0).Find("PokemonAnim");
